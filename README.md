@@ -46,6 +46,41 @@ It acts in the same way as the original cowsay, so consult `cowsay(1)` or run `c
              """"          """""""
 ````
 
+## Random Cow Feature 
+
+The --random fflag allows the CLI to select a cow at random from the available cow files.
+
+```bash 
+cowsay --random "Hello" 
+
+
+You can also use the short version:
+
+```bash
+cowsay -r "Hello world"
+```
+
+---
+
+## Verbose Mode
+
+To see which cow was randomly selected, use the `--verbose` flag:
+
+```bash
+cowsay --random --verbose "Hello world"
+```
+
+This will print the name of the cow before displaying it.
+
+---
+
+## Notes
+
+* The `--random` (`-r`) flag cannot be used together with `-f`
+* If both are provided, the program will return an error
+* All existing functionality remains unchanged when `--random` is not used
+
+
 ## Usage as a module
 
 cowsay can be used as any other npm dependency

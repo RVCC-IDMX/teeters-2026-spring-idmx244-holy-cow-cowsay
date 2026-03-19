@@ -14,6 +14,9 @@ If the program is invoked as cowthink then the cow will think its message instea
     T: {
       default: '  ',
     },
+    v: {
+      type: 'boolean',
+    },
     W: {
       default: 40,
       type: 'number',
@@ -45,13 +48,23 @@ If the program is invoked as cowthink then the cow will think its message instea
       "Specifies a cow picture file (''cowfile'') to use. It can be either a path to a cow file or the name of one of cows included in the package.",
     r: 'Select a random cow',
     l: 'List all cowfiles included in this package.',
+    v: 'Show additional information like selected cow.',
     think: 'Think the message instead of saying it aloud.',
+    random: 'Select a random cow',
   })
-  .boolean(['b', 'd', 'g', 'p', 's', 't', 'w', 'y', 'n', 'h', 'r', 'l'])
+  .boolean(['b', 'd', 'g', 'p', 's', 't', 'w', 'y', 'n', 'h', 'r', 'l','v'])
   .help()
-  .alias('h', 'help');
+  .alias('h', 'help')
+  .alias('r', 'random')
+  .alias('v', 'verbose')
 
 const argv = yargs.argv;
+
+if (argv.r && argv.f !== 'default') {
+  console.error("Error: Cannot use --random (-r) with -f");
+  process.exit(1);
+}
+
 
 if (argv.l) {
   listCows();

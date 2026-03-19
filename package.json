@@ -51,7 +51,7 @@
     "@rollup/plugin-commonjs": "15.0.0",
     "@rollup/plugin-node-resolve": "9.0.0",
     "execa": "5.0.0",
-    "rollup": "2.26.5",
+    "rollup": "^2.80.0",
     "rollup-plugin-string": "3.0.0",
     "tape": "5.7.4"
   },
